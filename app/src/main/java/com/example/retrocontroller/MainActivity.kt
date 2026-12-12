@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         statusText = TextView(this).apply {
-            text = "Console: SNES | Multi-touch ready (add TV IP & Protocol v2 socket)"
+            text = "Console: SNES | Multi-touch ready"
             setTextColor(0xFFFFFFFF.toInt())
             textSize = 14f
             setPadding(24, 16, 24, 8)
@@ -164,7 +164,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun sendKey(keyCode: Int, isDown: Boolean) {
         writerExecutor.execute {
-            // Hook your persistent port 6466 Android TV Remote v2 TLS frame writer here
             val state = if (isDown) "DOWN" else "UP"
             runOnUiThread {
                 statusText.text = "Console: $currentConsole | Key $keyCode -> $state"
